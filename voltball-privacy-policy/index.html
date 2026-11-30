@@ -32,8 +32,10 @@
 multiplayer. The game has no account of its own. If you are signed in to Google Play Games, a copy of your progress is
 kept in your own Google account so that it comes back after a reinstall or on a new phone. The game shows ads from
 Google AdMob between matches, and an optional ad you can choose to watch for a reward; Google's ad software collects
-some device data for this (see <a href="#ads">Advertising</a>). The developer itself does not receive, store or share
-any personal information about you.</p>
+some device data for this (see <a href="#ads">Advertising</a>). The game also reports how it is played (matches,
+results, purchases with in-game coins) to Google Analytics for Firebase, so the developer can improve it (see
+<a href="#analytics">Analytics</a>). The developer never receives your name, e-mail address or account, and does not
+sell or share personal information.</p>
 
 <h2>What the game stores on your device</h2>
 <p>Your progress (match results, stars, rank, coins, gems, unlocked items, a record of the purchases already paid out
@@ -83,6 +85,31 @@ Uninstalling the game or clearing its data deletes this copy.</p>
 information from sites or apps that use its services</a> and the <a href="https://policies.google.com/privacy">Google
 Privacy Policy</a>.</p>
 
+<h2 id="analytics">Analytics (Google Analytics for Firebase)</h2>
+<p>Voltball uses Google Analytics for Firebase, a service run by Google, to learn how the game is played and where it
+can be improved.</p>
+<ul>
+  <li><strong>What the game sends.</strong> Game events only, in fixed names and numbers: when a match starts and ends,
+      its mode (quick match, Neon Circuit, Ranked, Daily), the computer opponent, the score, the coins and gems won,
+      stars and league progress, your Ranked rank, what you buy with coins or gems in the shop, and when an ad is shown
+      or a reward ad is watched. Also whether Remove Ads is owned. Never your name, e-mail address, Play Games profile
+      or anything you type.</li>
+  <li><strong>What Google's Analytics software collects by itself.</strong> According to Google: an app-instance ID (a
+      random number for this installation of the game), the Android advertising ID, a coarse location derived from a
+      masked IP address, app opens and sessions, and in-app purchases. The data is sent over an encrypted connection
+      (TLS).</li>
+  <li><strong>Your choices.</strong> In the European Economic Area, the UK and Switzerland nothing is sent until you
+      answer Google's consent message, and then only what your answer allows; you can change it any time in the game's
+      <em>Settings → Ad privacy</em>. You can reset or delete your advertising ID in your device's settings.</li>
+  <li><strong>What the developer sees.</strong> Reports in Google Analytics about how many players play which modes,
+      how matches go and what is bought - not who you are.</li>
+  <li><strong>How long.</strong> Google keeps the event data for the retention period set in Google Analytics, at most
+      14 months; the reports themselves are summaries.</li>
+</ul>
+<p>How Google uses this data: the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and
+<a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that
+use its services</a>.</p>
+
 <h2 id="delete">Deleting your data</h2>
 <p><strong>The cloud save</strong> (your game progress and the record of purchases paid out to you) belongs to your
 Google account, and you can delete it yourself: open the Google Play Games app (or your Google Account's Play Games
@@ -91,6 +118,9 @@ Play Games identity is part of your Google account and is deleted the same way. 
 the cloud save.</p>
 <p><strong>The copy on your device</strong> is deleted when you uninstall the game or clear its data in Android's
 settings.</p>
+<p><strong>Analytics data</strong> is linked only to the random app-instance ID of your installation: uninstalling
+the game (or clearing its data) starts a new one, and the old data is no longer added to. To have the data of your
+installation deleted from Google Analytics, write to the address below.</p>
 <p><strong>Advertising data</strong> is held by Google, not by the developer. You can delete or reset your advertising
 ID in your device's settings, and manage or delete the data Google holds about you through your
 <a href="https://myaccount.google.com/">Google Account</a>, as described in the Google Privacy Policy.</p>
@@ -99,10 +129,10 @@ deleting your data and we will guide you through these steps. The developer hold
 nothing kept on the developer's side.</p>
 
 <h2>Information the developer collects</h2>
-<p>None. The developer runs no servers for Voltball and receives no personal data from the game. Voltball does not ask
-for your name, e-mail address, contacts, location, photos or files, and the developer runs no analytics of its own in
-it. The only software in the game that collects data is Google's (Google Play Games and Google AdMob), as described
-above.</p>
+<p>The developer runs no servers for Voltball. Voltball does not ask for your name, e-mail address, contacts,
+location, photos or files. The only software in the game that collects data is Google's (Google Play Games, Google
+AdMob and Google Analytics for Firebase), as described above; from it the developer sees only summary reports (ad
+earnings, and how the game is played) that do not identify you.</p>
 
 <h2>Purchases</h2>
 <p>If you buy something in the game, the purchase is handled entirely by Google Play. The developer never sees your
@@ -112,9 +142,9 @@ payment details. Google's handling of your purchase information is described in 
 <h2>Permissions</h2>
 <ul>
   <li><strong>Internet / network state:</strong> used for Google Play purchases and licensing, Google Play Games
-      sign-in and the cloud save, and loading ads. The game itself can be played offline.</li>
-  <li><strong>Advertising ID</strong> (<code>AD_ID</code>, added by Google's ad software): lets Google AdMob use your
-      device's advertising ID, which you can reset or delete in your device's settings.</li>
+      sign-in and the cloud save, loading ads and sending analytics. The game itself can be played offline.</li>
+  <li><strong>Advertising ID</strong> (<code>AD_ID</code>, added by Google's ad software): lets Google AdMob and Google
+      Analytics use your device's advertising ID, which you can reset or delete in your device's settings.</li>
   <li><strong>Vibration:</strong> haptic feedback during matches (it can be switched off in the settings).</li>
   <li><strong>Wake lock / audio settings:</strong> keep the screen on and play sound while you are in a match.</li>
 </ul>
@@ -125,7 +155,7 @@ payment details. Google's handling of your purchase information is described in 
 <h2>Changes</h2>
 <p>If a future version adds anything that changes what is described here, this policy will be updated first and the
 effective date above will change. November 18, 2026: Google Play Games sign-in and the cloud save were added.
-November 30, 2026: advertising through Google AdMob was added.</p>
+November 30, 2026: advertising through Google AdMob and analytics through Google Analytics for Firebase were added.</p>
 
 <h2>Contact</h2>
 <p>Questions about this policy: <a href="mailto:under.cntrl.dev@gmail.com">under.cntrl.dev@gmail.com</a></p>
