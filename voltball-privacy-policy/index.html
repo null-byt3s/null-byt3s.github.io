@@ -30,7 +30,8 @@
 <h2>Summary</h2>
 <p>Voltball is a single-player arcade game. You play against the computer; there is no chat and no online
 multiplayer. The game has no account of its own. If you are signed in to Google Play Games, a copy of your progress is
-kept in your own Google account so that it comes back after a reinstall or on a new phone. The game shows ads from
+kept in your own Google account so that it comes back after a reinstall or on a new phone, and your best scores and
+achievements appear in Google Play Games. The game shows ads from
 Google AdMob between matches, and an optional ad you can choose to watch for a reward; Google's ad software collects
 some device data for this (see <a href="#ads">Advertising</a>). The game also reports how it is played (matches,
 results, purchases with in-game coins) to Google Analytics for Firebase, so the developer can improve it (see
@@ -42,7 +43,7 @@ sell or share personal information.</p>
 to you, and your sound, music and vibration settings) is saved on your device, in the game's private storage.
 Uninstalling the game or clearing its data deletes this copy.</p>
 
-<h2>Google Play Games: sign-in and cloud save</h2>
+<h2>Google Play Games: sign-in, cloud save, leaderboards and achievements</h2>
 <p>Voltball uses Google Play Games Services, a service run by Google.</p>
 <ul>
   <li><strong>Sign-in.</strong> If you have a Play Games profile, Google Play Games may sign you in when the game
@@ -53,6 +54,14 @@ Uninstalling the game or clearing its data deletes this copy.</p>
       to Google Play Games ("Saved Games"), where it is stored in your own Google account. The game reads it back when
       it starts, so your progress and purchased items return after a reinstall or on another device. This copy is
       sent over an encrypted connection. The developer cannot see or access it.</li>
+  <li><strong>Leaderboards and achievements.</strong> While you are signed in, the game sends Google Play Games your
+      best Neon Rating in Ranked and your longest Daily Challenge winning streak (the two leaderboards), and tells it
+      which achievements you have earned and how many matches you have won (for the "Win 50 matches" achievement).
+      Google shows them in its own leaderboard and achievement screens, with your Play Games name and avatar. Who else
+      can see them depends on your Play Games profile's visibility setting (everyone, friends only, or only you), which
+      you can change in the Play Games app. The game does not read other players' data. The developer receives no
+      copy of your scores: only what Google shows publicly on the leaderboards, and Google's totals (such as how
+      many players unlocked an achievement).</li>
   <li><strong>Google's own data.</strong> Google's Play Games software inside the game also collects analytics and
       diagnostics data for Google, to keep its service stable. See the
       <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
@@ -155,7 +164,8 @@ payment details. Google's handling of your purchase information is described in 
 <h2>Changes</h2>
 <p>If a future version adds anything that changes what is described here, this policy will be updated first and the
 effective date above will change. November 18, 2026: Google Play Games sign-in and the cloud save were added.
-November 30, 2026: advertising through Google AdMob and analytics through Google Analytics for Firebase were added.</p>
+November 30, 2026: advertising through Google AdMob, analytics through Google Analytics for Firebase, and Google Play
+Games leaderboards and achievements were added.</p>
 
 <h2>Contact</h2>
 <p>Questions about this policy: <a href="mailto:under.cntrl.dev@gmail.com">under.cntrl.dev@gmail.com</a></p>
