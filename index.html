@@ -1,1 +1,382 @@
-<!DOCTYPE html><html><head><title>DevCode Apps</title></head><body><h1>DevCode Apps</h1><p>Developer of AppLocker - Privacy Guard</p><p><a href='https://play.google.com/store/apps/details?id=com.devcodeapps.applocker'>AppLocker on Google Play</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevCode Apps — Android apps and games</title>
+<meta name="description" content="DevCode Apps is an independent Android developer: AppLocker, Stay PDF and the neon arcade game Voltball.">
+<meta name="theme-color" content="#07090f">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DevCode Apps — Android apps and games">
+<meta property="og:description" content="Lock your apps, handle PDFs offline, or play a two-minute neon match.">
+<meta property="og:url" content="https://null-byt3s.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239b5cff'/%3E%3Cstop offset='1' stop-color='%232dd4bf'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M25 21 14 32l11 11M39 21l11 11-11 11' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #07090f;
+    --bg-soft: #0c0f19;
+    --text: #eef1f8;
+    --muted: #a6aec4;
+    --faint: #6f7890;
+    --line: rgba(255, 255, 255, .09);
+    --line-strong: rgba(255, 255, 255, .16);
+    --panel: rgba(255, 255, 255, .035);
+    --violet: #9b5cff;
+    --teal: #2dd4bf;
+    --cyan: #5ee7ff;
+    --pink: #ff5fd2;
+    --radius: 24px;
+    --wrap: 1120px;
+    --font: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Roboto, Arial, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 8px; }
+
+  /* Backdrop: soft colour clouds and a faint grid */
+  .backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .backdrop::after {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%);
+  }
+  .cloud { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .5; animation: drift 22s ease-in-out infinite alternate; }
+  .cloud.a { width: 560px; height: 560px; left: -160px; top: -200px; background: var(--violet); }
+  .cloud.b { width: 520px; height: 520px; right: -180px; top: -120px; background: var(--teal); opacity: .34; animation-delay: -8s; }
+  .cloud.c { width: 620px; height: 620px; left: 30%; top: 620px; background: var(--pink); opacity: .13; animation-delay: -14s; }
+  @keyframes drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(40px, 30px, 0) scale(1.08); } }
+
+  .wrap { width: min(100% - 40px, var(--wrap)); margin-inline: auto; }
+
+  /* Header */
+  header.top { padding: 22px 0; }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; letter-spacing: -.01em; }
+  .brand svg { width: 36px; height: 36px; flex: none; filter: drop-shadow(0 6px 18px rgba(155, 92, 255, .45)); }
+  nav { display: flex; gap: 6px; }
+  nav a { padding: 8px 14px; border-radius: 999px; color: var(--muted); font-size: 15px; font-weight: 500; transition: color .2s, background .2s; }
+  nav a:hover { color: var(--text); background: rgba(255, 255, 255, .06); }
+
+  /* Hero */
+  .hero { padding: 56px 0 60px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 48px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 7px 14px; border: 1px solid var(--line-strong); border-radius: 999px;
+    background: rgba(255, 255, 255, .04);
+    color: var(--muted); font-size: 13.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 12px var(--teal); }
+  h1 {
+    margin: 22px 0 18px;
+    font-size: clamp(42px, 6.4vw, 76px); line-height: 1.02; letter-spacing: -.035em; font-weight: 800;
+  }
+  h1 span {
+    display: block;
+    padding-bottom: .12em; margin-bottom: -.12em;
+    background: linear-gradient(100deg, #c7a6ff 0%, var(--cyan) 55%, var(--teal) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lede { max-width: 34em; margin: 0 0 32px; color: var(--muted); font-size: clamp(17px, 1.6vw, 20px); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 48px; padding: 0 22px; border-radius: 14px;
+    font-size: 16px; font-weight: 650; letter-spacing: -.005em;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.solid { background: #fff; color: #0a0c14; box-shadow: 0 10px 30px rgba(94, 231, 255, .18); }
+  .btn.solid:hover { box-shadow: 0 14px 38px rgba(94, 231, 255, .3); }
+  .btn.ghost { border: 1px solid var(--line-strong); background: rgba(255, 255, 255, .04); }
+  .btn.ghost:hover { border-color: rgba(255, 255, 255, .34); background: rgba(255, 255, 255, .08); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+
+  /* Hero icon cluster */
+  .cluster { position: relative; height: 380px; }
+  .cluster .tile {
+    position: absolute; border-radius: 23%; overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .18);
+    animation: float 7s ease-in-out infinite;
+  }
+  .cluster .tile img { width: 100%; height: 100%; }
+  .cluster .t1 { width: 190px; height: 190px; left: 8%; top: 22px; transform: rotate(-8deg); box-shadow: 0 30px 80px rgba(155, 92, 255, .5); }
+  .cluster .t2 { width: 158px; height: 158px; right: 4%; top: 86px; transform: rotate(7deg); box-shadow: 0 30px 80px rgba(45, 212, 191, .42); animation-delay: -2.4s; }
+  .cluster .t3 { width: 172px; height: 172px; left: 32%; top: 196px; transform: rotate(-2deg); box-shadow: 0 30px 80px rgba(94, 231, 255, .4); animation-delay: -4.6s; }
+  @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+
+  /* Sections */
+  section { padding: 28px 0 56px; }
+  .section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 22px; }
+  h2 { margin: 0; font-size: clamp(24px, 2.6vw, 32px); letter-spacing: -.02em; font-weight: 750; }
+  .section-head p { margin: 0; color: var(--faint); font-size: 15px; }
+  .rule { flex: 1; height: 1px; background: linear-gradient(90deg, var(--line-strong), transparent); }
+
+  /* App cards */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .card {
+    --accent: var(--violet);
+    position: relative; overflow: hidden; isolation: isolate;
+    display: flex; flex-direction: column;
+    padding: 28px;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .card::before {
+    content: ""; position: absolute; z-index: -1;
+    width: 420px; height: 420px; left: -150px; top: -190px; border-radius: 50%;
+    background: radial-gradient(circle, var(--accent), transparent 68%);
+    opacity: .28; transition: opacity .25s ease;
+  }
+  .card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 55%, transparent); box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+  .card:hover::before { opacity: .42; }
+  .card.applocker { --accent: #a04bff; }
+  .card.staypdf { --accent: #17b8a6; }
+  .card.voltball { --accent: #48d9ff; }
+
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+  .icon { width: 84px; height: 84px; border-radius: 23%; border: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 14px 34px rgba(0, 0, 0, .45); }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px; border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    font-size: 13px; font-weight: 650; white-space: nowrap;
+  }
+  .badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+  .kind { margin: 0 0 6px; color: var(--faint); font-size: 13px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+  h3 { margin: 0 0 10px; font-size: 25px; line-height: 1.2; letter-spacing: -.02em; font-weight: 750; }
+  .card p.desc { margin: 0 0 26px; color: var(--muted); }
+  .card .actions { margin-top: auto; align-items: center; }
+  .link { display: inline-flex; align-items: center; gap: 6px; padding: 12px 8px; color: var(--muted); font-size: 15px; font-weight: 600; transition: color .2s; }
+  .link:hover { color: var(--text); }
+  .link svg { width: 15px; height: 15px; transition: transform .2s; }
+  .link:hover svg { transform: translateX(3px); }
+
+  /* Wide "coming soon" card */
+  .card.wide { display: grid; grid-template-columns: 1fr 1.05fr; gap: 0; padding: 0; }
+  .card.wide .body { display: flex; flex-direction: column; padding: 32px; }
+  .card.wide .art { position: relative; min-height: 280px; background: #05070c; }
+  .card.wide .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .card.wide .art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12, 15, 25, .8) 0%, rgba(12, 15, 25, 0) 10%); }
+
+  /* Contact */
+  .contact {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap;
+    padding: 36px 40px; border-radius: var(--radius);
+    border: 1px solid var(--line-strong);
+    background:
+      radial-gradient(600px 220px at 0% 0%, rgba(155, 92, 255, .22), transparent 70%),
+      radial-gradient(600px 220px at 100% 100%, rgba(45, 212, 191, .18), transparent 70%),
+      var(--bg-soft);
+  }
+  .contact h2 { margin-bottom: 6px; }
+  .contact p { margin: 0; color: var(--muted); }
+
+  /* Footer */
+  footer { padding: 34px 0 48px; color: var(--faint); font-size: 14.5px; }
+  footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; border-top: 1px solid var(--line); padding-top: 26px; }
+  footer ul { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; padding: 0; list-style: none; }
+  footer a { color: var(--muted); transition: color .2s; }
+  footer a:hover { color: var(--text); }
+  footer .note { flex-basis: 100%; margin: 0; font-size: 13px; }
+
+  /* Entrance */
+  .rise { animation: rise .7s cubic-bezier(.2, .7, .2, 1) both; }
+  .rise.d1 { animation-delay: .08s; } .rise.d2 { animation-delay: .16s; } .rise.d3 { animation-delay: .24s; } .rise.d4 { animation-delay: .32s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+  @media (max-width: 880px) {
+    .hero { padding: 28px 0 28px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 36px; }
+    .cluster { height: 252px; max-width: 420px; }
+    .cluster .t1 { width: 132px; height: 132px; left: 2%; top: 10px; }
+    .cluster .t2 { width: 112px; height: 112px; right: 4%; top: 40px; }
+    .cluster .t3 { width: 122px; height: 122px; left: 33%; top: 118px; }
+    .grid { grid-template-columns: 1fr; }
+    .card.wide { grid-template-columns: 1fr; }
+    .card.wide .art { order: -1; min-height: 0; aspect-ratio: 1024 / 500; }
+    .card.wide .art::after { background: linear-gradient(180deg, rgba(12, 15, 25, 0) 84%, rgba(12, 15, 25, .7) 100%); }
+    .card.wide .body { padding: 26px; }
+    .contact { padding: 28px 24px; }
+  }
+  @media (max-width: 480px) {
+    body { font-size: 16px; }
+    .wrap { width: min(100% - 32px, var(--wrap)); }
+    nav a { padding: 8px 10px; }
+    .card { padding: 22px; }
+    .icon { width: 72px; height: 72px; }
+    .btn { width: 100%; }
+    .link { padding-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .cloud, .cluster .tile { animation: none; }
+    .rise { animation: none; }
+    .btn, .card, .link svg { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><div class="cloud a"></div><div class="cloud b"></div><div class="cloud c"></div></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="DevCode Apps, home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b5cff"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><path d="M25 21 14 32l11 11M39 21l11 11-11 11" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      DevCode Apps
+    </a>
+    <nav aria-label="Page">
+      <a href="#apps">Apps</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow rise"><i></i>Independent Android developer</span>
+        <h1 class="rise d1">Apps that do <span>one job well.</span></h1>
+        <p class="lede rise d2">Lock your apps and see who tried to open them. Merge, split and convert PDFs without an internet connection. Or play a two-minute neon match against the computer.</p>
+        <div class="actions rise d3">
+          <a class="btn solid" href="#apps">See the apps
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12M4.5 10.5 10 16l5.5-5.5"/></svg>
+          </a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="cluster rise d2" aria-hidden="true">
+        <div class="tile t1"><img src="assets/applocker.webp" alt="" width="256" height="256"></div>
+        <div class="tile t2"><img src="assets/staypdf.webp" alt="" width="256" height="256"></div>
+        <div class="tile t3"><img src="assets/voltball.webp" alt="" width="256" height="256"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="apps" aria-labelledby="h-live">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="h-live">On Google Play</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="grid">
+        <article class="card applocker">
+          <div class="card-top">
+            <img class="icon" src="assets/applocker.webp" alt="AppLocker icon" width="256" height="256">
+            <span class="badge"><i></i>Available now</span>
+          </div>
+          <p class="kind">Privacy tool</p>
+          <h3>AppLocker - App Lock</h3>
+          <p class="desc">Lock the apps you choose, and see who tried to open them: the code they typed and their photo.</p>
+          <div class="actions">
+            <a class="btn solid" href="https://play.google.com/store/apps/details?id=com.devcodeapps.applocker" rel="noopener">
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3.2v13.6a.8.8 0 0 0 1.2.7l11.3-6.8a.8.8 0 0 0 0-1.4L6.2 2.5A.8.8 0 0 0 5 3.2Z"/></svg>
+              Get it on Google Play
+            </a>
+            <a class="link" href="https://null-byt3s.github.io/applocker-privacy-policy/">Privacy policy
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="card staypdf">
+          <div class="card-top">
+            <img class="icon" src="assets/staypdf.webp" alt="Stay PDF icon" width="256" height="256">
+            <span class="badge"><i></i>Available now</span>
+          </div>
+          <p class="kind">PDF tools</p>
+          <h3>Stay PDF: Offline PDF Tools</h3>
+          <p class="desc">Merge, split, compress, password-protect and convert PDFs offline. No uploads.</p>
+          <div class="actions">
+            <a class="btn solid" href="https://play.google.com/store/apps/details?id=com.devcodeapps.pdftools" rel="noopener">
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3.2v13.6a.8.8 0 0 0 1.2.7l11.3-6.8a.8.8 0 0 0 0-1.4L6.2 2.5A.8.8 0 0 0 5 3.2Z"/></svg>
+              Get it on Google Play
+            </a>
+            <a class="link" href="https://null-byt3s.github.io/pdftools-privacy/">Privacy policy
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-soon">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="h-soon">Coming soon</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <article class="card wide voltball">
+        <div class="body">
+          <div class="card-top">
+            <img class="icon" src="assets/voltball.webp" alt="Voltball icon" width="256" height="256">
+            <span class="badge"><i></i>Coming soon to Google Play</span>
+          </div>
+          <p class="kind">Arcade game</p>
+          <h3>Voltball</h3>
+          <p class="desc">Fast neon soccer duels: two-minute matches against the computer. Spin the ball, fire a power shot, raise your shield.</p>
+          <div class="actions">
+            <a class="link" href="https://null-byt3s.github.io/voltball-privacy-policy/" style="padding-left:0">Privacy policy
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="art"><img src="assets/voltball-banner.webp" alt="Voltball logo over a neon soccer pitch" width="1024" height="500" loading="lazy"></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="h-contact">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2 id="h-contact">Get in touch</h2>
+          <p>A question, an idea or a bug to report? Write to us.</p>
+        </div>
+        <a class="btn solid" href="mailto:info@devcode.cloud">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2.5"/><path d="m3.5 6.5 6.5 5 6.5-5"/></svg>
+          info@devcode.cloud
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 DevCode Apps</span>
+    <ul aria-label="Privacy policies">
+      <li><a href="https://null-byt3s.github.io/applocker-privacy-policy/">AppLocker privacy</a></li>
+      <li><a href="https://null-byt3s.github.io/pdftools-privacy/">Stay PDF privacy</a></li>
+      <li><a href="https://null-byt3s.github.io/voltball-privacy-policy/">Voltball privacy</a></li>
+    </ul>
+    <p class="note">Google Play is a trademark of Google LLC.</p>
+  </div>
+</footer>
+</body>
+</html>
